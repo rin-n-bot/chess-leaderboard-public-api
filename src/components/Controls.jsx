@@ -57,7 +57,7 @@ export default function Controls({ category, setCategory, search, setSearch }) {
 
 
   return (
-    <div className="mb-6 flex w-full flex-wrap items-center gap-3">
+    <div className="mb-10 flex w-full flex-wrap items-center gap-3">
 
 
       {/* search */}
@@ -117,7 +117,7 @@ export default function Controls({ category, setCategory, search, setSearch }) {
         {/* dropdown menu */}
         <div
           role="listbox"
-          className={`absolute top-full left-0 z-20 mt-2 w-full origin-top overflow-hidden rounded-xl bg-[#1f1f1f] shadow-xl shadow-black/40 transition-all duration-200 ease-out ${
+          className={`absolute top-full left-0 z-20 mt-2 w-full origin-top overflow-hidden rounded-xl bg-[#1f1f1f] shadow-xl shadow-black/30 transition-all duration-200 ease-out ${
             open
               ? "translate-y-0 scale-100 opacity-100"
               : "pointer-events-none -translate-y-1 scale-[0.97] opacity-0"

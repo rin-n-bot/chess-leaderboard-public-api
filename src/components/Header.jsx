@@ -20,7 +20,6 @@ function Podium({ className }) {
 
 }
 
-
 export default function Header() {
 
   return (
@@ -37,7 +36,7 @@ export default function Header() {
       {/* subtitle with the chess.com logo */}
       <p className="mt-4 flex items-center justify-center gap-1.5 text-[#888] font-medium">
 
-        Top 12 players from the
+        Current Top #12 players on
 
         {/* chess.com logo in a soft container */}
         <span className="inline-flex items-center gap-px rounded-lg bg-[#1f1f1f] px-2 py-1">

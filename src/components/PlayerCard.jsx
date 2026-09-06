@@ -12,9 +12,15 @@ export default function PlayerCard({ player, index }) {
 
   return (
     <div
-      className="animate-fade-up rounded-[10px] border border-[#1f1f1f] bg-[#1f1f1f] p-4 transition-colors duration-200 hover:border-[#81b64c]"
+      className="relative animate-fade-up overflow-hidden rounded-[10px] border border-[#1f1f1f] bg-[#1f1f1f] p-4 transition-colors duration-200 hover:border-[#81b64c]"
       style={{ animationDelay: `${index * 30}ms` }}
     >
+
+      {/* subtle shine in the bottom-right corner */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(255,255,255,0.04),transparent_60%)]"
+      />
 
 
       {/* rank */}

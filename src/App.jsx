@@ -107,6 +107,27 @@ export default function App() {
         )}
 
 
+      {/* footer: credit & data note */}
+        <footer className="mt-20 mb-10 flex flex-col items-center gap-1 text-center">
+
+          <p className="text-sm font-medium text-[#888]">
+            Leaderboard data by{" "}
+            <a
+              href="https://www.chess.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-white transition-colors duration-150 hover:text-[#81b64c]"
+            >
+              chess.com
+            </a>
+          </p>
+
+          <p className="text-sm font-medium text-[#555]">
+            Numbers shown are the latest available at this time and are for viewing only.
+          </p>
+
+        </footer>
+
       </div>
     </div>
   );

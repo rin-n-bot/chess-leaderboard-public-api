@@ -46,12 +46,12 @@ export default function ChessBackground() {
       aria-hidden="true"
     >
       {/* left side - queen on the edge, bishop beside it, standing on the bottom */}
-      <Queen className="absolute -left-10 bottom-0 h-72 opacity-10 sm:-left-16 sm:h-104" />
-      <Bishop className="absolute bottom-0 left-24 hidden h-84 opacity-[0.06] sm:block" />
+      <Queen className="absolute -left-10 bottom-0 h-72 opacity-6 sm:-left-16 sm:h-104" />
+      <Bishop className="absolute bottom-0 left-24 hidden h-84 opacity-[0.04] sm:block" />
 
       {/* right side - king on the edge, knight beside it, standing on the bottom */}
-      <King className="absolute -right-10 bottom-0 h-80 opacity-10 sm:-right-16 sm:h-112" />
-      <Knight className="absolute bottom-0 right-24 hidden h-88 opacity-[0.06] sm:block" />
+      <King className="absolute -right-10 bottom-0 h-80 opacity-6 sm:-right-16 sm:h-112" />
+      <Knight className="absolute bottom-0 right-24 hidden h-88 opacity-[0.04] sm:block" />
     </div>
   );
   
