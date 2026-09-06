@@ -27,15 +27,16 @@ export default function App() {
     setLoading(true);
     setError(null);
     try {
-      const proxyURL = API_URL.replace("https://api.chess.com/pub", "/chess-api"); // bypass CORS
-      const res = await axios.get(proxyURL);
+      // the Chess.com API sends Access-Control-Allow-Origin: *,
+      // so it can be called directly from the browser in dev AND production
+      const res = await axios.get(API_URL);
       setPlayers(res.data[category] || []);
     } catch {
       setError("Failed to load data.");
     } finally {
       setLoading(false);
     }
-  }, [category]);
+ }, [category]);
 
 
   useEffect(() => { fetchPlayers(); }, [fetchPlayers]);
