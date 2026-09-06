@@ -1,20 +1,28 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-body {
-  background: #111;
-  color: #eee;
-  font-family: sans-serif;
+
+@theme {
+  --font-sans: "DM Sans Variable", sans-serif;
+
+
+  --animate-fade-up: fade-up 0.3s ease both;
+
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
 }
 
-/* Card fade-in animation */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
 
-.card-enter {
-  animation: fadeUp 0.3s ease forwards;
-  opacity: 0;
+@layer base {
+  html {
+    /* reserve the scrollbar gutter so the page never shifts sideways */
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: #111;
+    color: #eee;
+  }
 }

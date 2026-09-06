@@ -1,60 +1,81 @@
-import { getRankColor, getCountryName } from "../utils/chess";
+import { getRankColorClass, getRankBadgeClass, getCountryName, getCountryFlagUrl } from "../utils/chess";
 
-// single player card
+
 export default function PlayerCard({ player, index }) {
-  const rankColor = getRankColor(player.rank);
+
+
+  const rankColor = getRankColorClass(player.rank);
   const country   = getCountryName(player.country);
+  const flagUrl   = getCountryFlagUrl(player.country);
   const avatar    = player.avatar || `https://api.dicebear.com/7.x/pixel-art/svg?seed=${player.username}`;
+
 
   return (
     <div
-      className="card-enter"
-      style={{
-        animationDelay: `${index * 30}ms`,
-        background: "#1a1a1a",
-        border: "1px solid #2a2a2a",
-        borderRadius: 10,
-        padding: "16px",
-        transition: "border-color 0.2s",
-      }}
-      onMouseEnter={(e) => e.currentTarget.style.borderColor = "#D4AF37"}
-      onMouseLeave={(e) => e.currentTarget.style.borderColor = "#2a2a2a"}
+      className="animate-fade-up rounded-[10px] border border-[#1f1f1f] bg-[#1f1f1f] p-4 transition-colors duration-200 hover:border-[#81b64c]"
+      style={{ animationDelay: `${index * 30}ms` }}
     >
+
+
       {/* rank */}
-      <p style={{ fontSize: "1.3rem", fontWeight: 700, color: rankColor, marginBottom: 12 }}>
-        #{player.rank}
-      </p>
+      <div className="mb-3">
+        {player.rank <= 3 ? (
+          <span className={`inline-block rounded-md px-2.5 py-1 text-[1.1rem] font-bold leading-none ${getRankBadgeClass(player.rank)}`}>
+            {player.rank}
+          </span>
+        ) : (
+          <span className={`text-lg font-bold ${rankColor}`}>#{player.rank}</span>
+        )}
+      </div>
+
 
       {/* avatar and username */}
-      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+      <div className="mb-3.5 flex items-center gap-2.5">
         <img
           src={avatar}
-          onError={(e) => { e.target.src = avatar; }}
-          style={{ width: 42, height: 42, borderRadius: "50%", background: "#222" }}
+          onError={(e) => {
+            if (player.avatar) e.currentTarget.src = `https://api.dicebear.com/7.x/pixel-art/svg?seed=${player.username}`;
+          }}
+          className="h-10.5 w-10.5 rounded-full bg-[#222]"
         />
         <div>
-          <p style={{ fontWeight: 600, color: "#b3b3b3" }}>{player.username}</p>
-          <p style={{ fontSize: "0.8rem", color: "#666", marginTop: 2 }}>{country}</p>
+          <p className="font-semibold text-white">{player.username}</p>
+          {flagUrl ? (
+            <img
+              src={flagUrl}
+              alt={country}
+              onError={(e) => { e.currentTarget.style.display = "none"; }}
+              className="mt-1 h-3.5 w-auto rounded-xs ring-1 ring-white/10"
+            />
+          ) : (
+            <p className="mt-0.5 text-[0.8rem] text-[#666]">{country}</p>
+          )}
         </div>
       </div>
 
+
       {/* player info */}
-      <div style={{ borderTop: "1px solid #2a2a2a", paddingTop: 12, display: "flex", flexDirection: "column", gap: 6 }}>
+      <div className="flex flex-col gap-1.5 border-t border-[#2a2a2a] pt-3">
         <Row label="Rating"  value={player.score} />
         <Row label="Status"  value={player.status || "member"} />
         <Row label="Country" value={country} />
         {player.win_percentage != null && <Row label="Win %" value={`${player.win_percentage}%`} />}
       </div>
+
+
     </div>
   );
+
 }
 
-// helper for info rows
+
 function Row({ label, value }) {
+
   return (
-    <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.85rem" }}>
-      <span style={{ color: "#444" }}>{label}</span>
-      <span style={{ color: "#888", fontWeight: 500 }}>{value}</span>
+    <div className="flex justify-between text-[0.85rem]">
+      <span className="font-medium text-[#555]">{label}</span>
+      <span className="font-semibold text-[#888]">{value}</span>
     </div>
   );
+
 }
