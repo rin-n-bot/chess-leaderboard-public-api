@@ -109,9 +109,9 @@ export default function App() {
 
 
       {/* footer: credit & data note */}
-        <footer className="mt-20 mb-10 flex flex-col items-center gap-1 text-center">
+        <footer className="mt-30 mb-5 flex flex-col items-center gap-1 text-center">
 
-          <p className="text-sm font-medium text-[#888]">
+          <p className="text-[15px] font-medium text-[#888]">
             Leaderboard data by{" "}
             <a
               href="https://www.chess.com"
@@ -123,7 +123,7 @@ export default function App() {
             </a>
           </p>
 
-          <p className="text-sm font-medium text-[#555]">
+          <p className="text-[15px] font-medium italic text-[#555]">
             Numbers shown are the latest available at this time and are for viewing only.
           </p>
 
