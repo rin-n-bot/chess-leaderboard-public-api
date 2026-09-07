@@ -27,8 +27,6 @@ export default function App() {
     setLoading(true);
     setError(null);
     try {
-      // the Chess.com API sends Access-Control-Allow-Origin: *,
-      // so it can be called directly from the browser in dev AND production
       const res = await axios.get(API_URL);
       setPlayers(res.data[category] || []);
     } catch {
@@ -114,7 +112,7 @@ export default function App() {
           <p className="text-[15px] font-medium text-[#888]">
             Leaderboard data by{" "}
             <a
-              href="https://www.chess.com"
+              href="https://www.chess.com/leaderboard"
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-white transition-colors duration-150 hover:text-[#81b64c]"
